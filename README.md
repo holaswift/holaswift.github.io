@@ -58,7 +58,7 @@ Todos los campos y sus reglas están en [`data/README.md`](data/README.md).
 | Qué | Dónde |
 |---|---|
 | La página principal | `index.html`. Lo que hay entre `<!-- generated:… -->` y `<!-- /generated:… -->` lo escribe el generador: no lo editéis a mano |
-| Los estilos | `assets/css/base.css` (lo común a todas las páginas, también prensa, presentaciones y herramientas: fuentes, tokens, logo y botón), `assets/css/holaswift.css` (la página principal) y `assets/css/legal.css` (los textos legales) |
+| Los estilos | `assets/css/base.css` (lo común a todas las páginas, también prensa y presentaciones: fuentes, tokens, logo y botón), `assets/css/holaswift.css` (la página principal) y `assets/css/legal.css` (los textos legales) |
 | Textos legales | `aviso-legal.html`, `privacidad.html` y `cookies.html`. Los datos que faltan salen con borde punteado |
 | Código de conducta | `codigo-de-conducta.html`, con el mismo estilo que los textos legales. La versión corta del canal de normas de Discord enlaza aquí: si cambia una, hay que cambiar la otra |
 | El código Swift | `Sources/HolaSwift/` (compartido), `Sources/Generate/` (el generador) y `Sources/Web/` (el navegador). Las reglas de Embedded Swift están en `data/README.md` |
@@ -73,11 +73,14 @@ Todos los campos y sus reglas están en [`data/README.md`](data/README.md).
   manda el correo de confirmación. Si se rehace el formulario en EmailOctopus, cambia su id: copiadlo en ese archivo y
   recompilad el WebAssembly.
 - **Estadísticas:** Cloudflare Web Analytics, sin cookies. El código va al final de cada página de la web (también en
-  las de `prensa` y `presentaciones`); si añadís una página nueva, copiadlo también y no lo pongáis en `herramientas`.
-- **Otras páginas, en otros repositorios:** `holaswift.com/prensa/`, `/presentaciones/` y `/herramientas/` son el Pages de
-  [`prensa`](https://github.com/holaswift/prensa), [`presentaciones`](https://github.com/holaswift/presentaciones) y
-  [`herramientas`](https://github.com/holaswift/herramientas). GitHub los sirve bajo este dominio. No creéis aquí
-  `prensa.html`, `presentaciones.html` ni una carpeta `herramientas/`: chocarían con ellos. Esas páginas piden los estilos
+  las de `prensa` y `presentaciones`); si añadís una página nueva, copiadlo también.
+- **Otras páginas, en otros repositorios:** `holaswift.com/prensa/` y `/presentaciones/` son el Pages de
+  [`prensa`](https://github.com/holaswift/prensa) y [`presentaciones`](https://github.com/holaswift/presentaciones).
+  GitHub los sirve bajo este dominio. No creéis aquí `prensa.html` ni `presentaciones.html`: chocarían con ellos.
+- **El logo de las firmas de correo:** `herramientas/firmas/hola-swift-firma.png`. Los correos ya enviados lo cargan desde
+  `holaswift.com/herramientas/firmas/hola-swift-firma.png`: **no lo mováis ni lo renombréis**, o esas firmas lo pierden.
+  Es lo único que queda en esa carpeta; las herramientas del equipo están ahora en la web interna de gestión, con sesión.
+- **Estilos compartidos:** las páginas de `prensa` y `presentaciones` piden los estilos
   comunes (`assets/css/base.css`), las fuentes, los glifos y el favicon a esta web (`/assets/…`): si los movéis o los
   renombráis, se rompen allí también. Lo que cambiéis en `base.css` cambia también en ellas.
 - **Herramientas del equipo:** su bloqueo para buscadores y bots de IA está en el `robots.txt` de aquí: no lo quitéis, y no añadáis esas páginas a `sitemap.xml`.
