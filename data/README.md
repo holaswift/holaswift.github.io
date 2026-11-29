@@ -41,7 +41,7 @@ Los nombres de los archivos y de los campos van en inglés, como el código; los
 - `quote` (solo embajadores, opcional): una frase corta suya, que sale en la tarjeta debajo del nombre en lugar del rol. Si no la tiene o está vacía, la tarjeta solo enseña el nombre.
 - `photo`: WebP de 800 × 1000 (4:5) en `assets/equipo/`, con el nombre en minúsculas y guiones. Cada foto necesita también su cara (`assets/caras/`, mismo nombre), que sale en la ficha al girar la tarjeta: se hace con `swift scripts/caras.swift assets/equipo/nombre.webp`, y el generador avisa si falta.
 - Founders y embajadores salen como tarjetas de colección, un poco desordenadas, como dejadas sobre la mesa. Al pulsar una, se gira y enseña la bio y los enlaces.
-- En embajadores, si hay 4, 8, 12… personas, el hueco de «Muy pronto» se esconde solo para no ocupar una fila él solo.
+- Los embajadores salen en filas de 4 en escritorio; si así sobrara una persona sola (5, 9, 13…), salen en filas de 5. Una última fila incompleta sale centrada. En móvil van de dos en dos y, si sobra una, sale centrada.
 
 ## Sesiones (`meetups.json`)
 
@@ -127,7 +127,7 @@ La web es un paquete de Swift (`Package.swift`, en la raíz):
 | `Sources/Web/main.swift` | El arranque: lee los datos de la página, repinta las sesiones con la fecha de hoy, arranca su cuenta atrás y baraja los embajadores. |
 | `Sources/Web/Hero/` | El hero: la construcción del logo (`Hero`, con sus piezas `Piece`, `Stroke`, `Phases` y `Span`), la mano, el giro, las lupas de editor (`Box2D`) y el cursor del corazón. `Cached` evita escribir en la página lo que no cambia. |
 | `Sources/Web/Sheets/` | Las hojas y sus formularios: `Sheet` (lo común a todas), `Sheets` (la ficha-cromo de embajador, «Avísame» y patrocinio), `SessionCard` (la tarjeta de cada sesión), `MailingList` (EmailOctopus) y `Sponsorship` (el formulario de patrocinio). |
-| `Sources/Web/Page/` | El resto de la página: `Page` (la barra, las apariciones al hacer scroll, el manifiesto, los glifos y la carta), `Duo` (la columna del iPhone Duo) y `Box` (medidas de un elemento). |
+| `Sources/Web/Page/` | El resto de la página: `Page` (la barra, las apariciones al hacer scroll, el manifiesto, los glifos y la carta), `Duo` (la columna del iPhone Duo), `Pass` (el pase de «En persona», que se arrastra y se balancea) y `Box` (medidas de un elemento). |
 | `Sources/Web/Support/` | `DOM`: las ayudas para hablar con la página (`find`, `listen`, `closure`…). |
 
 Los carteles de las sesiones salen del mismo código (`HolaSwift`) en el generador y en el navegador, así que siempre son iguales.

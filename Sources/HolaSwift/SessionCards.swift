@@ -150,7 +150,7 @@ public func ticket(_ q: Meetup, _ m: Moment, status: String?) -> String {
         + #"<div class="stub"><p class="stub-day">\#(m.day)</p>"#
         + #"<p class="stub-month">"# + monthNames[m.month - 1] + " \(m.year)</p>"
         + #"<p class="stub-time">"# + capitalized(weekdayNames[weekday(m)]) + "</p>"
-        + #"<p class="stub-place">Online por Discord</p></div>"#
+        + #"<p class="stub-place">Online</p></div>"#
         + #"<div class="ticket-main"><div class="ticket-top"><p class="ticket-kicker">"# + sessionKicker(m) + "</p>"
         + (status ?? "") + "</div>"
         + #"<h3 class="ticket-title">"# + (q.title.map(esc) ?? spoiler([66, 38], soon: true)) + "</h3>"

@@ -116,7 +116,7 @@ func startCountdown() {
 
 // MARK: - Ambassadors
 
-/// A different order on every visit, so nobody is always first. The “Muy pronto” slot stays at the end.
+/// A different order on every visit, so nobody is always first.
 func shuffleAmbassadors() {
     let container = find(".ambassadors-grid")
     guard container.object != nil else { return }
@@ -143,6 +143,7 @@ func setUpTheRest() {
     setUpSessionCard()
     setUpDuo()
     setUpAR()
+    setUpPass()
     document.documentElement.dataset.swift = "listo"   // index.html's CSS falls back to timed reveals without data-swift
     _ = global.console.log("hola 👋 Esta web corre en Swift compilado a WebAssembly.")
 }

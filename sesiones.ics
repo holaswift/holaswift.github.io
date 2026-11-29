@@ -17,7 +17,7 @@ SUMMARY:hola Swift: Las personas detrás del código
 DESCRIPTION:Asier G. Morato: Ebanistas en la era del plástico\nJulio Césa
  r Fernández Muñoz: Compilar no basta: arquitectura de agentes para desar
  rollo Apple\nPol Piella Abadia: Lo que no sale en la demo
-LOCATION:Discord
+LOCATION:Online
 URL:https://holaswift.com/#sesiones
 END:VEVENT
 BEGIN:VEVENT
@@ -27,7 +27,7 @@ DTSTART:20270217T180000Z
 DTEND:20270217T185500Z
 SUMMARY:hola Swift: Sesión de febrero 2027
 DESCRIPTION:Arturo Rivas Arias: Próximamente
-LOCATION:Discord
+LOCATION:Online
 URL:https://holaswift.com/#sesiones
 END:VEVENT
 END:VCALENDAR

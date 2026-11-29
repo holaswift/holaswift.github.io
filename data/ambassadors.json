@@ -75,5 +75,14 @@
     "x": "https://x.com/jcfmunoz",
     "linkedin": "https://www.linkedin.com/in/jcfmunoz/",
     "web": "https://acoding.academy"
+  },
+  {
+    "name": "Cristian Díaz",
+    "role": "Ingeniero y artista técnico · Reality2713",
+    "quote": "De pintor a pixel pusher",
+    "photo": "assets/equipo/cristian-diaz.webp",
+    "bio": "Ciudadano del mundo criado en Madrid y afincado en Berlín. Es cofundador de Reality2713, donde crean juegos como Phoeve y The Green Spurt para Apple Vision Pro, además de herramientas 3D como Gantry, Preflight y Shapemoss, y otras librerías open source. Escribe sobre shaders, RealityKit y accesibilidad. Antes de programar, pintaba.",
+    "linkedin": "https://www.linkedin.com/in/elkraneo/",
+    "web": "https://elkraneo.com"
   }
 ]

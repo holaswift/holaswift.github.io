@@ -236,7 +236,7 @@ func sessionsCalendar(_ meetups: [Meetup], _ moments: [Moment]) -> String {
             "BEGIN:VEVENT", "UID:sesion-" + sessionId(m) + "@holaswift.com", "DTSTAMP:" + calendarTime(start),
             "DTSTART:" + calendarTime(start), "DTEND:" + calendarTime(start.addingTimeInterval(Double(durationMinutes(q)) * 60)),
             "SUMMARY:" + calendarEscaped("hola Swift: " + (q.title ?? sessionName(m) + " \(m.year)")), "DESCRIPTION:" + calendarEscaped(calendarDescription(q)),
-            "LOCATION:Discord", "URL:https://holaswift.com/#sesiones", "END:VEVENT",
+            "LOCATION:Online", "URL:https://holaswift.com/#sesiones", "END:VEVENT",
         ]
     }
     let lines = [

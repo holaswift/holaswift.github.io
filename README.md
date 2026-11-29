@@ -14,13 +14,13 @@ Este repositorio es la web: **holaswift.com**.
 
 ## Qué hacemos
 
-- **Sesiones online cada mes.** El tercer miércoles de cada mes, a las 19:00 (hora de España), en Discord. Hasta tres presentaciones
+- **Sesiones online cada mes.** El tercer miércoles de cada mes, a las 19:00 (hora de España), online. Hasta tres presentaciones
   cortas por sesión, en directo y en español. Empezamos el 20 de enero de 2027.
 - **Un encuentro en persona.** Lo estamos preparando. Os lo contaremos en la web primero.
 - **Una comunidad para quedarse.** De España y Latinoamérica, empecéis ahora o llevéis años.
 
-Lo organizan Jon Ander Orcera y Alejandro Mohamad, con un grupo de embajadores. La marca y la web las ha diseñado
-[Chubby Studio](https://chubby.studio).
+Lo organizan Jon Ander Orcera y Alejandro Mohamad, con un grupo de embajadores. La identidad visual y el diseño original
+son de [Chubby Studio](https://chubby.studio); la web la mantiene la comunidad.
 
 ## ¿Queréis participar?
 
