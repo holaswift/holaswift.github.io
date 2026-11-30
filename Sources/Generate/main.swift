@@ -1,5 +1,5 @@
-// Validates data/*.json, writes the team, the sessions and the sponsors into index.html, and writes the sessions into
-// sesiones.ics, the calendar people subscribe to.
+// Validates data/*.json, writes the team, the sessions (and their structured data for search engines) and the sponsors
+// into index.html, and writes the sessions into sesiones.ics, the calendar people subscribe to.
 //
 // It only touches what sits between each pair of markers:
 //     <!-- generated:NAME … -->
@@ -247,6 +247,45 @@ func sessionsCalendar(_ meetups: [Meetup], _ moments: [Moment]) -> String {
     return lines.map(folded).joined(separator: "\r\n") + "\r\n"
 }
 
+// MARK: - Structured data
+
+/// The announced sessions as schema.org events, so search engines can show their date and time in results.
+///
+/// A session counts as announced once it has a `title`: until then the page shows it as a spoiler, and it stays out
+/// of here too.
+func sessionEvents(_ meetups: [Meetup]) throws -> String {
+    let sessionsURL = "https://holaswift.com/#sesiones"
+    let endStyle = Date.ISO8601FormatStyle(timeZoneSeparator: .colon, timeZone: madridTimeZone)
+    let events = meetups.filter { $0.title != nil }.sorted { date($0.date)! < date($1.date)! }.map { q -> [String: Any] in
+        let start = date(q.date)!
+        var names: [String] = []
+        for name in q.talks.flatMap({ $0.speakers ?? [] }).map(\.name) where !names.contains(name) { names.append(name) }
+        var event: [String: Any] = [
+            "@type": "Event",
+            "name": "hola Swift: " + q.title!,
+            "description": q.notes ?? calendarDescription(q),
+            "startDate": q.date,
+            "endDate": start.addingTimeInterval(Double(durationMinutes(q)) * 60).formatted(endStyle),
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+            "location": ["@type": "VirtualLocation", "url": q.link ?? sessionsURL],
+            "inLanguage": "es",
+            "isAccessibleForFree": true,
+            "image": "https://holaswift.com/og.jpg",
+            "url": sessionsURL,
+            "organizer": ["@type": "Organization", "@id": "https://holaswift.com/#organization", "name": "hola Swift", "url": "https://holaswift.com/"],
+            "offers": ["@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": sessionsURL],
+        ]
+        if !names.isEmpty { event["performer"] = names.map { ["@type": "Person", "name": $0] } }
+        return event
+    }
+    guard !events.isEmpty else { return "" }
+    let json = try JSONSerialization.data(withJSONObject: ["@context": "https://schema.org", "@graph": events],
+                                          options: [.sortedKeys, .withoutEscapingSlashes])
+    // `</` is escaped so a text can't close the script tag
+    return "<script type=\"application/ld+json\">" + String(decoding: json, as: UTF8.self).replacing("</", with: "<\\/") + "</script>"
+}
+
 // MARK: - Markers
 
 /// Replaces what sits between a pair of `generated:NAME` markers, indented like the opening one.
@@ -299,6 +338,7 @@ do {
     updated = try fill(updated, "ambassadors", ambassadors.enumerated().map { ambassador($1, $0) }.joined(separator: "\n"))
     updated = try fill(updated, "sessions", sessionRows(meetups, moments: moments, today: moment(.now), clockOn: false))
     updated = try fill(updated, "meetups-data", meetupsData())
+    updated = try fill(updated, "session-events", sessionEvents(meetups))
     updated = try fill(updated, "sponsors", stickers(sponsors))
     let calendar = sessionsCalendar(meetups, moments)
     let currentCalendar = try? String(contentsOf: calendarFile, encoding: .utf8)

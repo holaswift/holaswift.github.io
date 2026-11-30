@@ -10,7 +10,7 @@ Solo toca lo que hay entre las marcas `<!-- generated:… -->` y `<!-- /generate
 |---|---|
 | `founders.json` | Las tarjetas de founders: las mismas tarjetas de colección que los embajadores, más grandes |
 | `ambassadors.json` | La rejilla de embajadores: tarjetas de colección; al pulsar una se gira y enseña la bio y los enlaces |
-| `meetups.json` | Las sesiones online: sus carteles y su tarjeta, con «Apúntame a la sesión» y «Suscríbete al calendario»; también `sesiones.ics`, el calendario al que se suscribe la gente |
+| `meetups.json` | Las sesiones online: sus carteles y su tarjeta, con «Apúntame a la sesión» y «Suscríbete al calendario»; también `sesiones.ics`, el calendario al que se suscribe la gente, y los datos de evento que leen los buscadores (solo de las sesiones que ya tienen `title`) |
 | `sponsors.json` | Los logos del muro de la sección de patrocinio |
 
 `examples/` guarda copias de datos de ejemplo (por ejemplo, las sesiones de prueba en `examples/meetups.json`): el generador no las lee y no se publican. Para volver a verlas en la web, se copian encima del archivo de verdad y se pasa el generador.
