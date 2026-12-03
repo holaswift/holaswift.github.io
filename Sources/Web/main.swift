@@ -43,7 +43,7 @@ func meetup(_ o: JSValue) -> Meetup? {
         }
         return Talk(title: text(c, "title"), speakers: speakers, type: text(c, "type"), description: text(c, "description"), summary: text(c, "summary"))
     }
-    return Meetup(date: date, title: text(o, "title"), notes: text(o, "notes"), link: text(o, "link"), demo: o.demo.boolean, openSlot: o.openSlot.boolean, talks: talks)
+    return Meetup(date: date, title: text(o, "title"), notes: text(o, "notes"), link: text(o, "link"), demo: o.demo.boolean, openSlot: o.openSlot.boolean, video: text(o, "video"), talks: talks)
 }
 
 // MARK: - Dates, with the browser's Intl
@@ -91,6 +91,11 @@ func renderSessions() {
     guard rows.object != nil else { return }
     rows.innerHTML = .string(sessionRows(meetups, moments: moments, today: today))
     appears(rows)
+    let past = find("#past-sessions")
+    if past.object != nil {
+        past.innerHTML = .string(pastSessions(meetups, moments: moments, today: today))
+        appears(past)
+    }
     startCountdown()
 }
 

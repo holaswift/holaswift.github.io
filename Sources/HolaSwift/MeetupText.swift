@@ -3,8 +3,6 @@
 // The page is Embedded Swift, so text is handled as Unicode scalars rather than Character, and without lowercased() or
 // uppercased(): they need the Unicode tables and make the .wasm much bigger.
 
-public let visiblePastCount = 3
-
 let monthNames = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
 public func esc(_ t: String) -> String {

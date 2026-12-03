@@ -468,6 +468,38 @@ html[data-swift] .ip-badge.held{cursor:grabbing}
 .sessions-section .lede{margin-top:16px}
 .sessions{margin-top:48px;display:grid;gap:28px}
 .sessions-empty{color:var(--ink-2)}
+.sessions-cta{margin-top:32px;font-size:17px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+/* past sessions: used tickets, the stub already torn off, in a row that scrolls sideways.
+   The shadow is a filter on the <li> because the ticket's mask would clip its own box-shadow.
+   The block sits outside .wrap-x so the row runs to the window's edges; --col and --shift repeat .wrap-x's column so
+   the heading and the first ticket still line up with it */
+.past-sessions{--col:min(1120px,100% - var(--gutter-l) - var(--gutter-r));--shift:calc((var(--sa-l) - var(--sa-r)) / 2);--side:calc((100% - var(--col)) / 2)}
+.past-title{width:var(--col);margin:72px auto 0;position:relative;left:var(--shift);font:700 clamp(24px,3vw,32px)/1.1 var(--f-headings);letter-spacing:-.02em}
+.past-strip{list-style:none;margin:16px 0 0;padding:10px calc(var(--side) - var(--shift)) 28px calc(var(--side) + var(--shift));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:calc(var(--side) + var(--shift)) calc(var(--side) - var(--shift));overscroll-behavior-x:contain;scrollbar-width:none}
+.past-strip::-webkit-scrollbar{display:none}
+.past-strip li{flex:none;width:min(300px,78vw);display:flex;scroll-snap-align:start;filter:drop-shadow(0 6px 14px rgba(17,17,17,.08));transition:translate .25s var(--ease-out)}
+.past-strip li:nth-child(odd){rotate:-.6deg}
+.past-strip li:nth-child(even){rotate:.5deg}
+.past-ticket{--tooth:7px;flex:1;display:flex;flex-direction:column;gap:10px;padding:20px 20px 18px calc(20px + var(--tooth));border-radius:0 22px 22px 0;background:var(--card);color:var(--ink);text-decoration:none;
+  -webkit-mask:conic-gradient(from 45deg at left,#0000,#000 1deg 89deg,#0000 90deg) left/100% calc(2*var(--tooth));
+          mask:conic-gradient(from 45deg at left,#0000,#000 1deg 89deg,#0000 90deg) left/100% calc(2*var(--tooth))}
+.past-when{font:600 12px/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.past-name{margin:0;font:700 19px/1.2 var(--f-headings);letter-spacing:-.01em;text-wrap:balance}
+.past-people{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.past-faces{display:flex;flex:none;padding-left:8px}
+.past-ticket .ticket-face{width:30px;height:30px;margin-left:-8px;font-size:10px;box-shadow:0 0 0 2px var(--card)}
+.past-who{font-size:13px;line-height:17px;color:var(--ink-2)}
+.past-watch{display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px dashed var(--hairline);font:600 14px/1 var(--f-text);color:var(--button)}
+.past-watch svg{width:18px;height:18px;flex:none}
+.past-watch.pending{color:var(--text-3)}
+.past-people + .past-watch{margin-top:4px}
+.past-name + .past-watch{margin-top:auto}
+a.past-ticket:focus-visible{outline:2px solid var(--interface);outline-offset:-5px;border-radius:0 22px 22px 0}
+@media (hover:hover){
+  .past-strip li:has(a):hover{translate:0 -3px}
+  a.past-ticket:hover .past-watch{text-decoration:underline;text-underline-offset:3px}
+}
+.sessions-cta a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--button);text-decoration-thickness:2px;text-underline-offset:4px}
 .session{position:relative;aspect-ratio:var(--ratio);container-type:inline-size;
   filter:drop-shadow(0 1px 1px rgba(17,17,17,.06));transition:translate .5s var(--spring),filter .5s var(--ease-out)}
 .session.away{visibility:hidden}
@@ -648,7 +680,9 @@ html[data-swift] .ip-badge.held{cursor:grabbing}
 .sb-head .close{position:absolute;top:calc(var(--r) - 21px);right:calc(var(--r) - 21px);z-index:2;width:42px;height:42px;flex:none;border-radius:999px;border:0;background:var(--page);color:var(--text-2);display:grid;place-items:center;cursor:pointer}
 .sb-head .close svg{width:12px;height:12px}
 .sb-notes{margin-top:8px;padding-right:0;font-size:15px;line-height:22px;color:var(--ink-2)}
-.sb-talks{margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;flex:1;align-content:start}
+/* always three tracks on a wide card, so two talks keep the width they have in a session of three (auto-fill keeps
+   the empty one); 57px is the two gaps plus 1px so rounding never drops the third track */
+.sb-talks{margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline);display:grid;grid-template-columns:repeat(auto-fill,minmax(max(240px,(100% - 57px)/3),1fr));gap:28px;flex:1;align-content:start}
 .sb-talk{padding:0}   /* it's a <section>: without this it takes the page sections' big padding */
 .sb-who{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .sb-who .ticket-face{width:54px;height:54px;font-size:17px}

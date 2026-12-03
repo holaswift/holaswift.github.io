@@ -41,16 +41,38 @@
   },
   {
     "date": "2027-02-17T19:00:00+01:00",
-    "openSlot": true,
+    "title": "Un paso más allá de lo básico",
+    "notes": "Hay cosas que funcionan y por eso dejamos de mirarlas. En febrero damos un paso más allá de lo básico con dos presentaciones para ir a fondo: la seguridad de nuestras apps, entendida como una forma de programar, y lo que guarda de verdad un modelo 3D cuando pasa de Blender a RealityKit.",
     "talks": [
       {
+        "title": "¿Estás seguro?",
+        "summary": "Qué se nos escapa al proteger una app y cómo blindarla sin volverse loco.",
         "speakers": [
           {
             "name": "Arturo Rivas Arias",
             "photo": "assets/caras/arturo-rivas-arias.webp"
           }
-        ]
+        ],
+        "description": "Damos por hecho que nuestra app es segura hasta que alguien nos demuestra lo contrario. En esta presentación repasamos qué se nos suele escapar al proteger una app y cómo blindarla sin volverse loco. Porque la seguridad no es una lista de tareas para el final del proyecto: es una forma de programar."
+      },
+      {
+        "title": "Lo que hay dentro de un USDZ",
+        "summary": "Por qué un modelo 3D se ve distinto en RealityKit que en Blender, y qué es OpenUSD.",
+        "speakers": [
+          {
+            "name": "Cristian Díaz",
+            "photo": "assets/caras/cristian-diaz.webp"
+          }
+        ],
+        "description": "Tu modelo se ve perfecto en Blender. Lo abres en RealityKit y algo ha cambiado. ¿Se perdió al exportarlo o sigue en el archivo y RealityKit lo muestra de otra manera? Vamos a abrir un USDZ y seguirle la pista a esa diferencia. A partir de un ejemplo, veremos qué papel juega OpenUSD y qué puedes comprobar cuando un modelo no se ve como esperabas en tu app. La charla parte de lo que aprendimos construyendo Gantry y Preflight. No hace falta saber modelar."
       }
+    ]
+  },
+  {
+    "date": "2027-03-17T19:00:00+01:00",
+    "openSlot": true,
+    "talks": [
+      {}
     ]
   }
 ]

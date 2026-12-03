@@ -172,7 +172,7 @@ func sessionPegs(_ index: Int) -> String {
         }.joined()
 }
 
-/// One row per session: the last ``visiblePastCount`` past ones and every upcoming one, in date order.
+/// One row per upcoming session, in date order; the ones that already happened go to ``pastSessions(_:moments:today:)``.
 ///
 /// Only the next session gets the large ticket and the countdown; the rest are compact, with their details on the card.
 /// Each row's `data-session` is its index in `meetups`, which the page uses to open it.
@@ -181,18 +181,39 @@ public func sessionRows(_ meetups: [Meetup], moments: [Moment], today: Moment, c
     if meetups.isEmpty {
         return #"<p class="sessions-empty reveal">Estamos preparando las primeras sesiones. Apúntate y te avisamos de cada una.</p>"#
     }
-    let order = meetups.indices.sorted { moments[$0].ms < moments[$1].ms }
-    let past = order.filter { isPast(moments[$0], today: today) }, upcoming = order.filter { !isPast(moments[$0], today: today) }
-    var seen = false
-    return (past.suffix(visiblePastCount) + upcoming).map { i in
-        let q = meetups[i], m = moments[i], isPastSession = isPast(m, today: today)
-        let isNext = !isPastSession && !seen
-        if isNext { seen = true }
-        let status: String? = isNext ? countdownTag(q, m, now: clockOn ? today.ms : nil) : isPastSession ? #"<span class="ticket-status">Ya pasó</span>"# : nil
-        let classes = "session reveal" + (isPastSession ? " past" : "") + (isNext ? " next" : " compact")
+    let upcoming = meetups.indices.filter { !isPast(moments[$0], today: today) }.sorted { moments[$0].ms < moments[$1].ms }
+    if upcoming.isEmpty {
+        return #"<p class="sessions-empty reveal">Estamos preparando las próximas sesiones. Apúntate y te avisamos de cada una.</p>"#
+    }
+    return upcoming.enumerated().map { position, i in
+        let q = meetups[i], m = moments[i], isNext = position == 0
+        let status: String? = isNext ? countdownTag(q, m, now: clockOn ? today.ms : nil) : nil
+        let classes = "session reveal" + (isNext ? " next" : " compact")
         return #"<article class=""# + classes + #"" data-session="\#(i)">"# + sessionPegs(i) + ticket(q, m, status: status)
             + #"<button class="open-session" type="button" aria-haspopup="dialog" aria-label="Ver la "# + esc(sessionName(m)) + (q.title.map { ": " + esc($0) } ?? "") + #""></button></article>"#
     }.joined(separator: "\n")
+}
+
+let playIcon = #"<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M6.4 4.9v6.2L11.2 8Z" fill="white"/></svg>"#
+
+/// Returns an empty string when no session has passed: `#past-sessions` has no spacing of its own, so the block then
+/// takes no room. Without ``Meetup/video`` the ticket isn't a link yet.
+public func pastSessions(_ meetups: [Meetup], moments: [Moment], today: Moment) -> String {
+    let past = meetups.indices.filter { isPast(moments[$0], today: today) }.sorted { moments[$0].ms > moments[$1].ms }
+    if past.isEmpty { return "" }
+    let tickets = past.map { i -> String in
+        let q = meetups[i], m = moments[i], people = q.talks.flatMap { $0.speakers ?? [] }
+        let body = #"<p class="past-when">\#(m.day) de "# + monthNames[m.month - 1] + " \(m.year)</p>"
+            + #"<h4 class="past-name">"# + esc(q.title ?? sessionName(m) + " \(m.year)") + "</h4>"
+            + (people.isEmpty ? "" : #"<div class="past-people"><span class="past-faces">"# + people.map { face($0) }.joined() + "</span>"
+                + #"<p class="past-who">"# + esc(people.map { $0.name }.joined(separator: ", ")) + "</p></div>")
+        guard let video = q.video else {
+            return #"<li><div class="past-ticket">"# + body + #"<p class="past-watch pending">Grabación en camino</p></div></li>"#
+        }
+        return #"<li><a class="past-ticket" href=""# + esc(video) + #"" target="_blank" rel="noopener">"# + body
+            + #"<p class="past-watch">"# + playIcon + "Ver la grabación</p></a></li>"
+    }
+    return #"<h3 class="past-title reveal">Sesiones pasadas</h3>"# + "\n" + #"<ul class="past-strip reveal">"# + tickets.joined() + "</ul>"
 }
 
 /// The back of the card: every talk with its full description, side by side so the whole session fits without scrolling.

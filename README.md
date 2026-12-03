@@ -20,7 +20,7 @@ Este repositorio es la web: **holaswift.com**.
 - **Una comunidad para quedarse.** De España y Latinoamérica, empecéis ahora o llevéis años.
 
 Lo organizan Jon Ander Orcera y Alejandro Mohamad, con un grupo de embajadores. La identidad visual y el diseño original
-son de [Chubby Studio](https://chubby.studio); la web la mantiene la comunidad.
+son de [Chubby Studio](https://chubby.studio); la web la mantiene hola Swift.
 
 ## ¿Queréis participar?
 

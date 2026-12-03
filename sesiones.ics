@@ -14,9 +14,13 @@ DTSTAMP:20270120T180000Z
 DTSTART:20270120T180000Z
 DTEND:20270120T191500Z
 SUMMARY:hola Swift: Las personas detrás del código
-DESCRIPTION:Asier G. Morato: Ebanistas en la era del plástico\nJulio Césa
- r Fernández Muñoz: Compilar no basta: arquitectura de agentes para desar
- rollo Apple\nPol Piella Abadia: Lo que no sale en la demo
+DESCRIPTION:Programar no es solo escribir código: también es decidir qué
+  tipo de profesional quieres ser y cuidarte por el camino. Abrimos 2027 co
+ n tres presentaciones sobre el valor de lo que hacemos las personas\, el r
+ igor que ninguna herramienta te regala y la salud mental de quien está de
+ trás del teclado.\n\nEbanistas en la era del plástico\nAsier G. Morato\n
+ \nCompilar no basta: arquitectura de agentes para desarrollo Apple\nJulio 
+ César Fernández Muñoz\n\nLo que no sale en la demo\nPol Piella Abadia
 LOCATION:Online
 URL:https://holaswift.com/#sesiones
 END:VEVENT
@@ -25,8 +29,23 @@ UID:sesion-2027-02@holaswift.com
 DTSTAMP:20270217T180000Z
 DTSTART:20270217T180000Z
 DTEND:20270217T185500Z
-SUMMARY:hola Swift: Sesión de febrero 2027
-DESCRIPTION:Arturo Rivas Arias: Próximamente
+SUMMARY:hola Swift: Un paso más allá de lo básico
+DESCRIPTION:Hay cosas que funcionan y por eso dejamos de mirarlas. En febre
+ ro damos un paso más allá de lo básico con dos presentaciones para ir a
+  fondo: la seguridad de nuestras apps\, entendida como una forma de progra
+ mar\, y lo que guarda de verdad un modelo 3D cuando pasa de Blender a Real
+ ityKit.\n\n¿Estás seguro?\nArturo Rivas Arias\n\nLo que hay dentro de un
+  USDZ\nCristian Díaz
+LOCATION:Online
+URL:https://holaswift.com/#sesiones
+END:VEVENT
+BEGIN:VEVENT
+UID:sesion-2027-03@holaswift.com
+DTSTAMP:20270317T180000Z
+DTSTART:20270317T180000Z
+DTEND:20270317T185500Z
+SUMMARY:hola Swift: Sesión de marzo 2027
+DESCRIPTION:
 LOCATION:Online
 URL:https://holaswift.com/#sesiones
 END:VEVENT

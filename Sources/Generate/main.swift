@@ -21,7 +21,7 @@ let madridTimeZone = TimeZone(identifier: "Europe/Madrid")!
 // MARK: - Reading and validating
 
 let personFields: Set = ["name", "shortName", "quote", "role", "photo", "bio", "x", "linkedin", "web", "since"]
-let meetupFields: Set = ["date", "title", "notes", "link", "demo", "openSlot", "talks"]
+let meetupFields: Set = ["date", "title", "notes", "link", "demo", "openSlot", "video", "talks"]
 let talkFields: Set = ["title", "speakers", "type", "description", "summary"]
 let speakerFields: Set = ["name", "photo"]
 let sponsorFields: Set = ["name", "logo", "web"]
@@ -106,6 +106,7 @@ func validate(_ meetups: [Meetup], errors: inout [String]) {
     for (i, q) in meetups.enumerated() {
         if date(q.date) == nil { errors.append("meetups.json #\(i + 1): \"date\" necesita zona horaria, p. ej. 2026-11-19T19:00:00+01:00") }
         if let title = q.title, title.trimmingCharacters(in: .whitespaces).isEmpty { errors.append("meetups.json #\(i + 1): \"title\" está vacío (si aún no hay tema, quítalo)") }
+        if let video = q.video, !video.hasPrefix("https://") { errors.append("meetups.json #\(i + 1): \"video\" tiene que ser un enlace que empiece por https://") }
         if !(1...3).contains(q.talks.count) { errors.append("meetups.json #\(i + 1): tiene que tener de 1 a 3 presentaciones y tiene \(q.talks.count)") }
         for (j, c) in q.talks.enumerated() {
             let place = "meetups.json #\(i + 1), presentación \(j + 1)"
@@ -220,12 +221,16 @@ func folded(_ line: String) -> String {
     return (pieces + [piece]).joined(separator: "\r\n ")
 }
 
-func calendarDescription(_ q: Meetup) -> String {
+func calendarTalks(_ q: Meetup) -> String {
     q.talks.compactMap { c -> String? in
         let names = (c.speakers ?? []).isEmpty ? nil : speakers(c)
         guard names != nil || c.title != nil else { return nil }
-        return [names, c.title ?? "Próximamente"].compactMap { $0 }.joined(separator: ": ")
-    }.joined(separator: "\n")
+        return [c.title ?? "Próximamente", names].compactMap { $0 }.joined(separator: "\n")
+    }.joined(separator: "\n\n")
+}
+
+func calendarDescription(_ q: Meetup) -> String {
+    [q.notes, calendarTalks(q)].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
 }
 
 /// DTSTAMP is the session's start rather than the time of generating, so regenerating without changes gives the same file.
@@ -263,7 +268,7 @@ func sessionEvents(_ meetups: [Meetup]) throws -> String {
         var event: [String: Any] = [
             "@type": "Event",
             "name": "hola Swift: " + q.title!,
-            "description": q.notes ?? calendarDescription(q),
+            "description": q.notes ?? calendarTalks(q),
             "startDate": q.date,
             "endDate": start.addingTimeInterval(Double(durationMinutes(q)) * 60).formatted(endStyle),
             "eventStatus": "https://schema.org/EventScheduled",
@@ -306,12 +311,14 @@ func fill(_ html: String, _ name: String, _ content: String) throws -> String {
     return String(html[..<openMarkEnd.upperBound]) + body + indent + String(html[end.lowerBound...])
 }
 
-/// The page without the session rows, for `--check`.
+/// The page without the session rows and the past sessions, for `--check`.
 ///
-/// The rows depend on when they were generated (which show, the countdown, “Ya pasó”) and the page re-renders them on
-/// load, so only `#meetups-data` has to be up to date.
+/// Both depend on when they were generated (which sessions are upcoming or past, the countdown) and the page re-renders
+/// them on load, so only `#meetups-data` has to be up to date.
 func withoutState(_ html: String) -> String {
-    html.replacing(try! Regex(#"<!-- generated:sessions .*?<!-- /generated:sessions -->"#).dotMatchesNewlines(), with: "")
+    ["sessions", "past-sessions"].reduce(html) { html, name in
+        html.replacing(try! Regex("<!-- generated:\(name) .*?<!-- /generated:\(name) -->").dotMatchesNewlines(), with: "")
+    }
 }
 
 // MARK: - Program
@@ -337,6 +344,7 @@ do {
     var updated = try fill(current, "founders", founders.enumerated().map { founder($1, $0) }.joined(separator: "\n"))
     updated = try fill(updated, "ambassadors", ambassadors.enumerated().map { ambassador($1, $0) }.joined(separator: "\n"))
     updated = try fill(updated, "sessions", sessionRows(meetups, moments: moments, today: moment(.now), clockOn: false))
+    updated = try fill(updated, "past-sessions", pastSessions(meetups, moments: moments, today: moment(.now)))
     updated = try fill(updated, "meetups-data", meetupsData())
     updated = try fill(updated, "session-events", sessionEvents(meetups))
     updated = try fill(updated, "sponsors", stickers(sponsors))
