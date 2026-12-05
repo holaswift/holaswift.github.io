@@ -650,18 +650,20 @@ a.past-ticket:focus-visible{outline:2px solid var(--interface);outline-offset:-5
   .compact .ticket .ticket-speaker{font-size:3.6cqw}
 }
 /* open session: the ticket leaves its row, flies to the centre and flips; the back shows the whole session */
-.session-layer{position:fixed;inset:0;z-index:70;display:grid;place-items:center;perspective:2400px;--ratio:1.9}
-@media (max-width:700px){.session-layer{--ratio:auto}}
+.session-layer{position:fixed;inset:0;z-index:70;display:grid;place-items:center;perspective:2400px}
 .session-layer[hidden]{display:none!important}
 .session-backdrop{position:absolute;inset:0;background:rgba(12,11,11,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .45s}
 .session-layer.open .session-backdrop{opacity:1}
-.session-card{position:relative;width:min(1120px,calc(100vw - 32px),calc((100dvh - 32px) * var(--ratio)));aspect-ratio:var(--ratio);container-type:inline-size;
+/* the ticket's 1.9 at full width; a narrower card (iPad) breaks the same text into more lines, so it gains height as it
+   loses width instead of keeping the ratio */
+.session-card{--w:min(1120px,calc(100vw - 32px));position:relative;width:var(--w);height:min(calc(100dvh - 32px),calc(var(--w) / 1.9 + (1120px - var(--w)) * .7));container-type:inline-size;
   transform:var(--from,none);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.9,.25,1) .22s}
 .session-layer.open .session-card{transform:none;transition-delay:0s}
 .session-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,0,.2,1)}
 .session-layer.open .session-flip{transform:rotateX(180deg);transition:transform .95s cubic-bezier(.3,1.18,.4,1) .08s}   /* a wide card turns over top to bottom */
 .session-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .session-front{pointer-events:none}
+.session-front .ticket{height:auto;aspect-ratio:1.9}   /* the row's own drawing at the top of the front, however tall the card is */
 .session-back{transform:rotateX(180deg)}
 .sb-inner{--r:4cqw;position:relative;height:100%;border-radius:var(--r);background:var(--card);color:var(--ink);padding:clamp(20px,3cqw,36px);display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
 @supports (corner-shape:superellipse(1.6)){.sb-inner{corner-shape:superellipse(1.6);--r:5cqw}}
@@ -729,9 +731,12 @@ a.past-ticket:focus-visible{outline:2px solid var(--interface);outline-offset:-5
 .ps-note.err{color:#C2321B}
 .ps-note a{color:var(--text-2)}
 .session-card.past .sb-actions{display:none}
-@media (max-width:700px){
-  .session-card{width:calc(100vw - 32px);height:calc(100dvh - 32px)}   /* after the base rule: it has to win over its width */
-  .sb-inner{--r:9cqw;--side:20px;border-radius:var(--r);padding:0 var(--side);--notch:4.5cqw;--band:30cqw;-webkit-mask:radial-gradient(circle at 0 var(--band),#0000 var(--notch),#000 calc(var(--notch) + .5px)) left/51% 100% no-repeat,
+/* the sheet: phones, and up to a portrait iPad or an open foldable, where the wide card would be a strip. Not a rotated
+   phone: the sticky head and foot would leave no room between them */
+@media (max-width:700px),(max-width:900px) and (min-height:600px){
+  .session-card{width:min(calc(100vw - 32px),560px);height:min(calc(100dvh - 32px),800px)}   /* after the base rule: it has to win over its size */
+  /* --notch and --band stop growing with the card, so the notches stay inside the head's side padding and never reach the text */
+  .sb-inner{--r:min(9cqw,40px);--side:20px;border-radius:var(--r);padding:0 var(--side);--notch:min(4.5cqw,20px);--band:min(30cqw,112px);-webkit-mask:radial-gradient(circle at 0 var(--band),#0000 var(--notch),#000 calc(var(--notch) + .5px)) left/51% 100% no-repeat,
                  radial-gradient(circle at 100% var(--band),#0000 var(--notch),#000 calc(var(--notch) + .5px)) right/51% 100% no-repeat;
     mask:radial-gradient(circle at 0 var(--band),#0000 var(--notch),#000 calc(var(--notch) + .5px)) left/51% 100% no-repeat,
                  radial-gradient(circle at 100% var(--band),#0000 var(--notch),#000 calc(var(--notch) + .5px)) right/51% 100% no-repeat}
@@ -752,6 +757,9 @@ a.past-ticket:focus-visible{outline:2px solid var(--interface);outline-offset:-5
   .sb-actions{position:sticky;top:auto;right:auto;bottom:0;width:auto;margin:auto calc(var(--side) * -1) 0;padding:14px var(--side) 18px;align-items:stretch;
     background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--hairline)}
   .sb-calendar,.sb-actions .ps-note,.sb-actions .ps-ok{justify-content:center;text-align:center}
+}
+@media (max-width:700px){
+  .session-front .ticket{aspect-ratio:auto}
   .kicker-h{width:9cqw;margin-block:-3cqw;margin-left:-1.2cqw}
   .ticket-kicker{gap:2cqw}
   .ticket-top{flex-wrap:wrap;row-gap:3cqw}
